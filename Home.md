@@ -14,15 +14,16 @@ Ekko is a service that enables developers to push and receive events (or message
 All messages in ekko are events. Every event has a set of properties:
 
 * app (application key)
-* type (type of events - can be separated by dots) 
+* channel (channel name)
+* type (type of event) 
 * timestamp (when event was submitted)
 * payload (event payload)
 
 ## MQTT 
 
-When publishing an event to a topic `123/a/b/c` we map this to `app = 123` and `type = a.b.c`. Also, when subscribing to a topic with wildcard `123/a/#` we map this to `123/a.#`.
+When publishing an event to a topic `123/a/b` we map this to `app = 123`, `channel = a` and `type = b`. Also, when subscribing to a topic with wildcard `123/a/#` it's subscribing to `app = 123` and `channel = a`.
 
 ## Rest
 
-Publishing an event using rest is a POST message to `/event/123/a.b.c`.
+Publishing an event using rest is a POST message to `/event/123/a/b`.
 
