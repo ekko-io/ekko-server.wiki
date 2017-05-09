@@ -9,6 +9,10 @@ Ekko is a service that enables developers to push and receive events (or message
 * WebSocket (both raw and over MQTT)
 * Socket.IO (raw)
 
+## Authentication
+
+All requests are authenticated by using a app-key. This key is bound to an application, permissions and channel set (regular expression).
+
 ## Message
 
 A message has the following properties:
